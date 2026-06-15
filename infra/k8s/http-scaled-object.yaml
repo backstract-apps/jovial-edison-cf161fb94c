@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: jovial-edison-cf161fb94c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-7814a5-coll-142d45af04644886b4e81fdb6d8a254d/ # e.g. /infallible-naveen-... jovial-edison-cf161fb94c/
+  scaleTargetRef:
+    name: jovial-edison-cf161fb94c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: jovial-edison-cf161fb94c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
